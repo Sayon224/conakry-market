@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0D0D0D">
+    <meta name="description" content="SayonMarket - Le plus grand marché digital de Guinée 🇬🇳">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SayonMarket">
+
+    <!-- Open Graph / réseaux sociaux -->
+    <meta property="og:type"        content="website">
+    <meta property="og:title"       content="SayonMarket 🇬🇳 - Le Marché Digital de Guinée">
+    <meta property="og:description" content="Achetez et vendez partout en Guinée. Téléphones, Mode, Électronique, Services et bien plus.">
+    <meta property="og:image"       content="/icons/icon.svg">
+    <meta name="twitter:card"       content="summary_large_image">
+    <meta name="twitter:title"      content="SayonMarket 🇬🇳">
+    <meta name="twitter:description" content="Le plus grand marché digital de Guinée">
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.svg">
+
+    <title>SayonMarket 🇬🇳 - Le Marché Digital de Guinée</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ========== LOADING SCREEN ========== -->
+<div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+        <div class="loading-flag-anim">🇬🇳</div>
+        <h1 class="loading-brand"><span>Sayon</span>Market</h1>
+        <p class="loading-tagline">Le marché digital de Guinée</p>
+        <div class="loading-bar-wrap">
+            <div class="loading-bar-fill" id="loading-bar"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="app" class="app hidden">
+
+    <!-- HEADER -->
+    <header class="header" id="app-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <button class="icon-btn hidden" id="back-btn" aria-label="Retour">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="header-logo" id="header-logo-wrap">
+                    <span class="logo-text"><span class="logo-s">Sayon</span><span class="logo-m">Market</span></span>
+                    <span class="logo-gn">🇬🇳</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <h2 class="page-title hidden" id="page-title-el"></h2>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="header-search-btn" aria-label="Rechercher">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn pos-rel" id="header-fav-btn" aria-label="Favoris">
+                    <i class="fas fa-heart"></i>
+                    <span class="dot-badge hidden" id="fav-dot"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- TICKER PUBLICITAIRE -->
+    <div class="ticker-wrap" id="ticker-wrap">
+        <div class="ticker-track" id="ticker-track">
+            <!-- Dupliqué 2x pour boucle infinie -->
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content"></main>
+
+    <!-- BOUTONS DÉFILEMENT (haut / bas) -->
+    <div class="scroll-fab-group">
+        <button class="scroll-fab hidden" id="scroll-up-btn" onclick="scrollToTop()" aria-label="Haut de page">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button class="scroll-fab scroll-fab-down hidden" id="scroll-down-btn" onclick="scrollToBottom()" aria-label="Bas de page">
+            <i class="fas fa-arrow-down"></i>
+        </button>
+    </div>
+
+    <!-- CHAT FAB (Support IA) -->
+    <button class="chat-fab" id="chat-fab" onclick="navigate('support')" aria-label="Support IA">
+        <i class="fas fa-robot"></i>
+        <span class="chat-fab-badge hidden" id="chat-fab-badge">0</span>
+    </button>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <button class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Accueil</span>
+        </button>
+        <button class="nav-item" data-page="search">
+            <i class="fas fa-search"></i>
+            <span>Rechercher</span>
+        </button>
+        <button class="nav-item nav-publish" data-page="add-product">
+            <div class="pub-icon">
+                <i class="fas fa-plus"></i>
+            </div>
+            <span>Publier</span>
+        </button>
+        <button class="nav-item" data-page="favorites">
+            <i class="fas fa-heart"></i>
+            <span>Favoris</span>
+        </button>
+        <button class="nav-item" data-page="profile">
+            <i class="fas fa-user"></i>
+            <span>Profil</span>
+        </button>
+    </nav>
+
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div id="toast-wrap" class="toast-wrap"></div>
+
+<!-- ========== FIREBASE (décommenter quand clés configurées) ==========
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+===================================================================== -->
+
+<!-- EmailJS SDK (envoi de codes par Gmail) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<!-- APP PRINCIPAL -->
+<script src="/js/app.js"></script>
+
+<!-- Service Worker (PWA + hors-ligne) -->
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').catch(function(){});
+    });
+}
+</script>
+</body>
+</html>
